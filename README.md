@@ -4,7 +4,7 @@
 **공단 지원금**과 **예상 본인부담금**을 계산하는 정적 웹 도구입니다.
 서버·DB·쿠키·저장이 없고, 모든 계산은 브라우저 안에서 끝납니다.
 
-- 라이브: https://hjj33776-lgtm.github.io/care-calc/ (도메인 연결 후 `https://care.pickteller.com/`)
+- 라이브: https://care.pickteller.com/ (도메인 연결 후 `https://care.pickteller.com/`)
 - 만든 곳: Pickteller (https://pickteller.com)
 - **공단·정부기관의 공식 서비스가 아닙니다.**
 
