@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>복지용구 본인부담금 계산기 — 연 160만원 한도, 내가 내는 돈 | 케어</title>
+<meta name="description" content="노인장기요양보험 복지용구 본인부담금을 3초에 계산합니다. 연간 한도 160만원, 본인부담률 일반 15%·감경 9%·6%·기초생활수급자 0%, 구입·대여 품목과 사용 가능 햇수까지 공식 기준(보건복지부고시 제2026-13호)으로 확인했습니다. 무료, 회원가입 없음.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hjj33776-lgtm.github.io/care-calc/">
+<meta property="og:title" content="복지용구 본인부담금 계산기 — 연 160만원 한도">
+<meta property="og:description" content="연 160만원 한도 안에서 공단 지원금과 실제 본인부담금을 계산. 자격 4단계·품목별 사용 가능 햇수 반영.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hjj33776-lgtm.github.io/care-calc/">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#0d3330">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%230d3330'/%3E%3Cpath d='M11 20.5l9-7.5 9 7.5V30a1 1 0 0 1-1 1H12a1 1 0 0 1-1-1z' fill='none' stroke='%23ffffff' stroke-width='1.9' stroke-linejoin='round'/%3E%3Cpath d='M20 28.6c-3.6-2.3-4.5-4.2-4.5-5.5a2.3 2.3 0 0 1 4.5-.9 2.3 2.3 0 0 1 4.5.9c0 1.3-.9 3.2-4.5 5.5z' fill='%23f0c46a'/%3E%3C/svg%3E">
+<style>
+/* 복지용구 본인부담금 계산기 — 외부 리소스 0, 시스템 폰트만. */
+:root{
+  --ink:#0f1717; --ink-2:#445150; --muted:#788583; --faint:#98a4a2;
+  --line:#e4eae8; --line-2:#d3dbd9;
+  --bg:#f3f6f5; --bg-2:#eaeff0; --surface:#fff;
+  --brand:#0d3330; --brand-2:#1a5c55; --brand-3:#2b7a70;
+  --gold:#a97c22; --gold-2:#f0c46a; --gold-soft:#fdf6e7;
+  --ok:#12704b; --ok-bg:#e9f6f0; --warn:#8a5210; --warn-bg:#fdf4e3; --danger:#b0392e;
+  --r-lg:22px; --r-md:16px; --r-sm:12px;
+  --sh-1:0 1px 2px rgba(13,32,30,.05),0 1px 3px rgba(13,32,30,.04);
+  --sh-2:0 18px 40px -24px rgba(13,32,30,.26),0 2px 8px rgba(13,32,30,.05);
+  --sh-3:0 30px 70px -30px rgba(9,42,39,.42);
+  --ui:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR","Helvetica Neue",Arial,"Liberation Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1200px 420px at 50% -160px,#e6efec 0%,rgba(230,239,236,0) 70%),var(--bg);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid rgba(43,122,112,.4);outline-offset:2px;border-radius:8px}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+@media (max-width:600px){.wrap{width:min(1180px,100% - 28px)}}
+.grow{flex:1}
+.hidden{display:none!important}
+
+/* topbar */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);border-bottom:1px solid rgba(228,234,232,.9);backdrop-filter:saturate(180%) blur(14px)}
+.topbar-in{display:flex;align-items:center;gap:10px;padding:11px 0;min-height:62px}
+.brand{display:flex;align-items:center;gap:11px;color:inherit;text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand .mark{display:block;line-height:0;filter:drop-shadow(0 4px 10px rgba(13,51,48,.18));flex:0 0 auto}
+.brand-txt b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.035em;line-height:1.2}
+.brand-txt i{display:block;font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.11em;color:var(--faint);margin-top:2px;text-transform:uppercase}
+.topnav{display:flex;gap:2px;margin-right:4px}
+.topnav a{font-size:13.5px;font-weight:600;color:var(--ink-2);padding:7px 11px;border-radius:9px}
+.topnav a:hover{background:var(--bg-2);text-decoration:none;color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;white-space:nowrap;box-shadow:var(--sh-1)}
+.pill svg{color:var(--ok)}
+@media (max-width:1080px){.topnav{display:none}}
+@media (max-width:760px){.pill{display:none}}
+@media (max-width:520px){.brand-txt i{display:none}.brand-txt b{font-size:15.5px}.topbar-in{gap:8px}#btnPrint{padding:7px 10px}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line-2);background:#fff;color:var(--ink);border-radius:11px;padding:10px 15px;font-size:14px;font-weight:650;text-decoration:none;box-shadow:var(--sh-1);transition:transform .12s ease,border-color .12s,background .12s,box-shadow .12s}
+.btn:hover{border-color:#b6c2bf;box-shadow:0 3px 10px rgba(13,32,30,.08);text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(180deg,var(--brand-2),var(--brand));border-color:var(--brand);color:#fff;box-shadow:0 6px 16px -8px rgba(13,51,48,.6)}
+.btn.primary:hover{background:linear-gradient(180deg,#217068,var(--brand-2))}
+.btn.ghost{background:rgba(255,255,255,.7)}
+.btn.sm{padding:8px 12px;font-size:13px;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+
+/* hero */
+.hero{padding:44px 0 30px;max-width:800px}
+.kicker{display:inline-flex;align-items:center;gap:7px;margin:0 0 16px;font-size:12px;font-weight:700;color:var(--brand-2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;box-shadow:var(--sh-1)}
+.kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(169,124,34,.16)}
+.hero h1{margin:0 0 16px;font-size:clamp(28px,4.8vw,46px);line-height:1.16;letter-spacing:-.045em;font-weight:800;word-break:keep-all}
+.hero h1 em{font-style:normal;color:var(--brand);box-shadow:inset 0 -0.16em 0 rgba(240,196,106,.55);padding:0 1px}
+.lede{margin:0;font-size:16.5px;line-height:1.72;color:var(--ink-2);max-width:66ch;word-break:keep-all}
+.lede b{color:var(--ink);font-weight:700}
+.trust{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.trust span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink-2);background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.trust svg{color:var(--ok)}
+@media (max-width:600px){.hero{padding:26px 0 18px}.lede{font-size:15.5px}}
+
+/* layout */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,404px);gap:20px;align-items:start;padding:6px 0 34px}
+@media (max-width:940px){.layout{grid-template-columns:1fr;gap:16px}}
+.col-input{display:flex;flex-direction:column;gap:14px;min-width:0}
+
+/* panels */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--sh-1);min-width:0}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.panel-tools{display:flex;gap:6px}
+.panel h2{margin:0;font-size:17px;font-weight:750;letter-spacing:-.03em}
+.panel h2.sec{font-size:13px;font-weight:800;letter-spacing:.02em;color:var(--gold);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.panel h2.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+@media (max-width:600px){.panel{padding:18px;border-radius:18px}}
+
+/* rate cards */
+.rates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+@media (max-width:560px){.rates{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rate{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:#fbfcfc;border:1px solid var(--line-2);border-radius:14px;padding:11px 12px;text-align:left;transition:border-color .15s,background .15s,box-shadow .15s,transform .12s}
+.rate:hover{border-color:#a9bab6;box-shadow:0 4px 12px rgba(13,32,30,.07)}
+.rate:active{transform:translateY(1px)}
+.rate b{font-size:12px;font-weight:700;color:var(--ink-2);letter-spacing:-.01em}
+.rate span{font-size:20px;font-weight:800;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.rate.on{background:linear-gradient(160deg,#174f49,#0d3330);border-color:#0d3330;box-shadow:0 8px 20px -12px rgba(13,51,48,.65)}
+.rate.on b{color:#a9d3cc}
+.rate.on span{color:#fff}
+
+
+/* fields */
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.row{grid-template-columns:1fr}}
+.field{display:block;margin:0 0 12px;min-width:0}
+.field:last-child{margin-bottom:0}
+.flabel{display:block;font-size:12.5px;font-weight:650;color:var(--ink-2);margin-bottom:7px;letter-spacing:-.01em}
+.flabel i{font-style:normal;font-weight:500;color:var(--faint);font-size:11.5px}
+.field input,.field select{width:100%;min-width:0;height:48px;border:1px solid var(--line-2);border-radius:var(--r-sm);padding:0 14px;font-size:16px;font-family:inherit;color:var(--ink);background:#fff;transition:border-color .12s,box-shadow .12s}
+.field input::placeholder{color:#b2bdbb}
+.field input:hover,.field select:hover{border-color:#bcc9c6}
+.field input:focus,.field select:focus{border-color:var(--brand-3);outline:none;box-shadow:0 0 0 4px rgba(43,122,112,.14)}
+.field.big input{height:60px;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.field.big .flabel{font-size:13px}
+.money{position:relative;display:block}
+.money input{padding-right:40px;text-align:right;font-variant-numeric:tabular-nums}
+.money em{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;font-weight:650;color:var(--faint);pointer-events:none}
+.select{position:relative;display:block}
+.select select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23788583' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:34px;font-size:15px}
+.hint{margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6;word-break:keep-all}
+.hint b{color:var(--ink-2)}
+.hint.micro{font-size:11.5px}
+
+/* item card */
+.item-card{background:linear-gradient(180deg,#f7fbfa,#f1f6f4);border:1px solid var(--line);border-radius:var(--r-md);padding:14px;margin:4px 0 14px}
+.item-top{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.item-top b{font-size:15.5px;font-weight:750;letter-spacing:-.02em}
+.badge{font-size:11px;font-weight:750;color:var(--brand-2);background:#e4f1ee;border:1px solid #cfe6e1;border-radius:999px;padding:2px 9px}
+.badge.warn{color:var(--warn);background:var(--warn-bg);border-color:#eeddbd}
+.item-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.item-meta>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.item-meta span{display:block;font-size:10.5px;color:var(--muted);font-weight:600}
+.item-meta b{display:block;font-size:14px;font-weight:750;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.item-note{margin:8px 0 0;font-size:11.5px;color:var(--warn);line-height:1.5}
+.item-note:empty{display:none}
+
+/* segmented */
+.seg{display:flex;gap:3px;background:var(--bg-2);border-radius:12px;padding:3px;height:48px}
+.seg.hidden{display:none}
+.seg-b{flex:1;border:0;background:transparent;border-radius:9px;font-size:13px;font-weight:700;color:var(--muted);transition:background .15s,color .15s,box-shadow .15s}
+.seg-b.on{background:#fff;color:var(--brand);box-shadow:0 1px 2px rgba(13,32,30,.1),0 1px 6px rgba(13,32,30,.06)}
+
+
+/* 경고 배너·가정 문구 */
+.alert{margin:8px 0 0;background:rgba(190,70,50,.22);border:1px solid rgba(255,165,145,.45);color:#ffe3dd;border-radius:11px;padding:10px 12px;font-size:12.5px;font-weight:650;line-height:1.5}
+.assume{margin:0 0 14px;font-size:11.5px;line-height:1.55;color:#a9c4be;word-break:keep-all}
+.assume b{color:#ffd98f;font-weight:700}
+@media print{.alert{background:#f6f6f6;color:#000;border-color:#ddd}.assume{color:#333}.assume b{color:#000}}
+
+/* result 보조 문구 */
+.result-disc{margin:12px 0 0;font-size:11px;line-height:1.5;color:#9fbdb6}
+.print-only{display:none}
+
+/* result */
+.result{position:sticky;top:78px;display:flex;flex-direction:column;gap:14px;min-width:0}
+@media (max-width:940px){.result{position:static}}
+.card-result{position:relative;overflow:hidden;background:linear-gradient(155deg,#08211f 0%,#12433e 48%,#1b6b60 100%);color:#fff;border-radius:var(--r-lg);padding:24px;box-shadow:var(--sh-3);isolation:isolate}
+.res-glow{position:absolute;inset:-40% -20% auto auto;width:280px;height:280px;background:radial-gradient(circle,rgba(240,196,106,.26),rgba(240,196,106,0) 65%);pointer-events:none;z-index:-1}
+.card-label{margin:0;font-size:10.5px;letter-spacing:.14em;font-weight:750;color:#a6c5bf;text-transform:uppercase}
+.big{margin:4px 0 0;font-size:clamp(34px,8vw,46px);font-weight:800;letter-spacing:-.045em;line-height:1.08;word-break:break-all;font-variant-numeric:tabular-nums;transition:color .2s}
+.big.bump{color:#ffe3a8}
+.card-sub{margin:8px 0 16px;font-size:13px;color:#bfd6d0}
+.card-sub b{color:#ffd98f;font-size:15px;font-weight:750;font-variant-numeric:tabular-nums}
+.verdict{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);border-radius:13px;padding:12px 13px;font-size:13.5px;line-height:1.55;font-weight:550;transition:background .2s,border-color .2s}
+.verdict.good{background:rgba(28,150,102,.22);border-color:rgba(130,235,190,.38);color:#dff9ee}
+.verdict.bad{background:rgba(190,70,50,.22);border-color:rgba(255,165,145,.4);color:#ffe3dd}
+.mini-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+@media (max-width:380px){.mini-grid{grid-template-columns:1fr 1fr}}
+.mini-grid>div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:9px 10px;min-width:0}
+.mini-grid span{display:block;font-size:10.5px;color:#a3c2bb;font-weight:600}
+.mini-grid b{display:block;font-size:14px;font-weight:750;letter-spacing:-.02em;word-break:break-all;font-variant-numeric:tabular-nums}
+.actions{display:flex;gap:8px;margin-top:18px}
+.actions .btn{flex:1;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#fff;box-shadow:none}
+.actions .btn:hover{background:rgba(255,255,255,.2)}
+.actions .btn.primary{background:#fff;color:var(--brand);border-color:#fff}
+.actions .btn.primary:hover{background:#fff8ea}
+
+.card-break{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;box-shadow:var(--sh-1)}
+.card-break-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.card-break h3{margin:0;font-size:13.5px;font-weight:750;letter-spacing:-.02em}
+.chip{font-size:10.5px;font-weight:650;color:var(--muted);background:var(--bg-2);border-radius:999px;padding:3px 9px;white-space:nowrap}
+table.break{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed}
+table.break th,table.break td{padding:9px 0;text-align:right;vertical-align:top;word-break:break-all;font-variant-numeric:tabular-nums}
+table.break th{text-align:left;font-weight:500;color:var(--ink-2);width:57%;padding-right:10px;word-break:keep-all}
+table.break tr+tr{border-top:1px solid #f1f4f3}
+table.break td.minus{color:var(--danger)}
+table.break tr.sub th,table.break tr.sub td{font-weight:750;background:#fafcfb}
+table.break tr.sub th{padding-left:10px;border-left:3px solid var(--gold-2)}
+table.break tr.total th,table.break tr.total td{font-weight:800;color:var(--brand);border-top:1.5px solid var(--line-2);font-size:14.5px}
+.notes{margin-top:12px}
+.note{font-size:12px;border-radius:10px;padding:9px 11px;margin-top:7px;background:var(--warn-bg);color:var(--warn);line-height:1.55;border:1px solid rgba(138,82,16,.12)}
+.note.ok{background:var(--ok-bg);color:var(--ok);border-color:rgba(18,112,75,.14)}
+.note.info{background:#eef5f3;color:#1d5b52;border-color:rgba(29,91,82,.12)}
+
+/* rate compare */
+.rates-tbl{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed}
+.rates-tbl th,.rates-tbl td{padding:9px 0;text-align:right;font-variant-numeric:tabular-nums}
+.rates-tbl th:first-child,.rates-tbl td:first-child{text-align:left;width:52%}
+.rates-tbl thead th{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:750;border-bottom:1px solid var(--line)}
+.rates-tbl tbody tr+tr{border-top:1px solid #f1f4f3}
+.rates-tbl tbody tr.cur{background:#f4faf8}
+.rates-tbl tbody tr.cur td{font-weight:800;color:var(--brand)}
+.rates-tbl td small{display:block;font-size:10.5px;color:var(--muted);font-weight:600}
+
+/* guide */
+.guide{margin-bottom:30px}
+.guide-head{max-width:70ch;margin-bottom:20px}
+.guide-head h2{margin:0 0 6px;font-size:22px;letter-spacing:-.035em}
+.guide-head p{margin:0;font-size:14.5px;color:var(--muted)}
+.cards-5{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:940px){.cards-5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.cards-5{grid-template-columns:1fr}}
+.mini-card{background:#fbfdfc;border:1px solid var(--line);border-radius:var(--r-md);padding:16px}
+.mini-card .num{display:inline-block;font-size:11px;font-weight:800;color:var(--gold);letter-spacing:.08em;margin-bottom:6px}
+.mini-card h3{margin:0 0 6px;font-size:14px;letter-spacing:-.02em;line-height:1.4}
+.mini-card p{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.62}
+.sub-h{font-size:15.5px;margin:26px 0 8px;letter-spacing:-.02em}
+.acc{margin-top:12px;border-top:1px solid var(--line);padding-top:14px}
+.acc summary{cursor:pointer;font-size:13.5px;font-weight:750;color:var(--brand-2);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";font-size:16px;font-weight:700;color:var(--faint)}
+.acc[open] summary::after{content:"–"}
+.acc p,.acc ul,.acc ol{margin:10px 0 0;font-size:13px;color:var(--ink-2);line-height:1.68}
+.steps.small{padding-left:18px}
+.steps.small li{margin-bottom:7px}
+.src li{margin-bottom:7px;word-break:keep-all}
+
+/* item table */
+.tbl-wrap{border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:#fff}
+.items-tbl{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed}
+.items-tbl th,.items-tbl td{padding:9px 10px;text-align:left;border-top:1px solid var(--line);word-break:keep-all}
+.items-tbl thead th{background:#f7faf9;border-top:0;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);font-weight:750}
+.items-tbl td:nth-child(1){width:22%;color:var(--ink-2)}
+.items-tbl td:nth-child(2){width:32%;font-weight:650}
+.items-tbl td:nth-child(3){width:22%;font-variant-numeric:tabular-nums}
+.items-tbl td:nth-child(4){width:24%;font-variant-numeric:tabular-nums}
+.items-tbl tbody tr:hover{background:#fafcfb}
+.items-tbl .no-reg{display:inline-block;font-size:10px;font-weight:700;color:var(--warn);background:var(--warn-bg);border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:1px}
+@media (max-width:560px){.items-tbl{font-size:11.5px}.items-tbl th,.items-tbl td{padding:8px 7px}}
+
+/* footer */
+.foot{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12.5px;color:var(--muted)}
+.foot-top{display:flex;gap:26px;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+.foot-brand{display:flex;gap:11px;align-items:flex-start}
+.foot-brand .mark{line-height:0;margin-top:2px}
+.foot-brand p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}
+.foot-brand b{font-size:14.5px;color:var(--ink);letter-spacing:-.02em}
+.foot-links{display:flex;gap:34px;flex-wrap:wrap}
+.foot-links h4{margin:0 0 8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:750}
+.foot-links a{display:block;font-size:12.5px;color:var(--ink-2);padding:2px 0}
+.foot .micro{font-size:11.5px;line-height:1.7;margin:0;max-width:84ch}
+
+/* sticky mobile */
+.sticky-num{display:none}
+@media (max-width:940px){
+  .sticky-num{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:45;background:linear-gradient(160deg,#0d3330,#17564f);color:#fff;border-radius:16px;padding:11px 12px 11px 16px;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 16px 40px -14px rgba(9,42,39,.7);border:1px solid rgba(255,255,255,.1)}
+  .sticky-num span{display:block;font-size:10.5px;color:#a6c5bf;font-weight:650;letter-spacing:.04em}
+  .sticky-num b{display:block;font-size:18px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .sticky-go{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:12px;font-weight:700;padding:8px 13px;border-radius:10px;text-decoration:none}
+  body{padding-bottom:78px}
+}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(14px);background:rgba(15,23,23,.94);color:#fff;font-size:13px;font-weight:600;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:70;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* print */
+@media print{
+  body{background:#fff;font-size:11.5px}
+  .print-only{display:block!important}
+  .print-note{margin-top:12px;font-size:10px;color:#444;line-height:1.5}
+  .result-disc{display:none}
+  .no-print,.topbar,.hero,.col-input,.sticky-num,.toast,.guide,.foot{display:none!important}
+  .layout{display:block;padding:0}
+  .result{position:static;gap:10px}
+  .card-result{background:#fff;color:#000;border:1px solid #999;box-shadow:none;padding:14px;border-radius:8px}
+  .res-glow{display:none}
+  .card-label,.card-sub{color:#333}
+  .card-sub b{color:#000}
+  .big{font-size:26px;color:#000}
+  .verdict{background:#f6f6f6;border-color:#ccc;color:#000}
+  .mini-grid>div{background:#f6f6f6;border-color:#ddd;color:#000}
+  .mini-grid span{color:#444}
+  .actions{display:none}
+  .card-break{border:0;padding:0;box-shadow:none}
+  .note{background:#f6f6f6;color:#000;border-color:#ddd}
+  table.break tr.total th,table.break tr.total td{color:#000}
+  .rates-tbl tbody tr.cur{background:#f0f0f0}
+}
+
+</style>
+</head>
+<body>
+
+<header class="topbar no-print">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="복지용구 계산 홈">
+      <span class="mark">
+        <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a5c55"/><stop offset="1" stop-color="#0a2b29"/></linearGradient></defs>
+          <rect width="40" height="40" rx="12" fill="url(#cg)"/>
+          <path d="M11 20.5l9-7.5 9 7.5V30a1 1 0 0 1-1 1H12a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/>
+          <path d="M20 28.6c-3.6-2.3-4.5-4.2-4.5-5.5a2.3 2.3 0 0 1 4.5-.9 2.3 2.3 0 0 1 4.5.9c0 1.3-.9 3.2-4.5 5.5z" fill="#f0c46a"/>
+        </svg>
+      </span>
+      <span class="brand-txt"><b>복지용구</b><i>장기요양 · CARE BENEFIT</i></span>
+    </a>
+    <span class="grow"></span>
+    <nav class="topnav" aria-label="도구">
+      <a href="#calc">계산기</a><a href="#items">품목 기준</a><a href="#guide">제도 안내</a>
+    </nav>
+    <span class="pill"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> 고시 기준 · 비공식 계산기</span>
+    <button class="btn ghost sm" id="btnPrint" type="button">인쇄 / PDF</button>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <section class="hero no-print">
+    <p class="kicker"><span class="dot"></span> 노인장기요양보험 · 복지용구 급여</p>
+    <h1>복지용구 160만원 한도,<br><em>어르신이 내는 돈</em>은 얼마?</h1>
+    <p class="lede">장기요양등급을 받으면 집에서 쓰는 복지용구를 연 160만원까지 급여로 이용할 수 있습니다. 자격과 품목, 금액만 넣으면 <b>공단 지원금</b>과 <b>실제 본인부담금</b>이 바로 나옵니다. 품목별 사용 가능 햇수와 구입·대여 구분도 함께 확인하세요.</p>
+    <div class="trust">
+      <span><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5 11-11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> 보건복지부고시 제2026-13호</span>
+      <span><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> 2026-12-15 확인</span>
+      <span><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 8h14M7 8l-2 6h4zM19 8l-2 6h4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> 서버 전송·저장 0</span>
+    </div>
+  </section>
+
+  <div class="layout" id="calc">
+
+    <!-- ───────── 입력 ───────── -->
+    <div class="col-input no-print">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>어르신 자격</h2>
+          <div class="panel-tools">
+            <button class="btn ghost sm" id="btnExample" type="button">예시로 채우기</button>
+            <button class="btn ghost sm" id="btnReset" type="button">초기화</button>
+          </div>
+        </div>
+        <div class="rates" role="group" aria-label="본인부담률">
+          <button class="rate on" type="button" data-rate="15" aria-pressed="true"><b>일반</b><span>15%</span></button>
+          <button class="rate" type="button" data-rate="9" aria-pressed="false"><b>감경 40%</b><span>9%</span></button>
+          <button class="rate" type="button" data-rate="6" aria-pressed="false"><b>감경 60%</b><span>6%</span></button>
+          <button class="rate" type="button" data-rate="0" aria-pressed="false"><b>기초수급</b><span>0%</span></button>
+        </div>
+        <p class="hint" id="rateHint"><b>일반 대상자</b>는 급여비용의 15%를 냅니다. 감경은 건강보험료 순위(하위 25%·50%)와 의료급여 자격으로 정해지고, <b>등급(1~5등급·인지지원등급)과는 관계없습니다.</b></p>
+      </section>
+
+      <section class="panel">
+        <h2 class="sec">품목</h2>
+        <label class="field">
+          <span class="flabel">복지용구 품목 <i>급여확인서에 적힌 품목</i></span>
+          <span class="select"><select id="item">
+            <optgroup label="대여 품목 (월 대여료)">
+              <option value="bed-e" selected>전동침대</option>
+              <option value="bed-m">수동침대</option>
+              <option value="wheel">수동휠체어</option>
+              <option value="bath-tub">이동욕조</option>
+              <option value="bath-lift">목욕리프트 (등재 제품 없음)</option>
+              <option value="wander-r">배회감지기 (GPS·매트형)</option>
+              <option value="ramp-out">경사로 (실외용·대여)</option>
+            </optgroup>
+            <optgroup label="구입 품목 (구입가)">
+              <option value="toilet-move">이동변기</option>
+              <option value="bath-chair">목욕의자</option>
+              <option value="walker">성인용보행기 (보행차)</option>
+              <option value="cane">지팡이</option>
+              <option value="cushion">욕창예방방석</option>
+              <option value="mouthwash">구강세척기 (마우스피스형)</option>
+              <option value="diaper">기저귀센서</option>
+              <option value="wander-t">배회감지기 (태그형)</option>
+              <option value="hip">고관절보호대 (등재 제품 없음)</option>
+              <option value="fall">낙상알림시스템 (등재 제품 없음)</option>
+              <option value="grab">안전손잡이</option>
+              <option value="sock">미끄럼방지 양말</option>
+              <option value="mat">미끄럼방지 매트·액</option>
+              <option value="ramp-in">경사로 (실내용·구입)</option>
+              <option value="potty">간이변기</option>
+              <option value="position">자세변환용구</option>
+              <option value="incont">요실금팬티</option>
+            </optgroup>
+            <optgroup label="구입 또는 대여 품목">
+              <option value="mattress">욕창예방매트리스</option>
+              <option value="lift">이승보조기기 (등재 제품 없음)</option>
+              <option value="talk">대화형 정서지원기기 (등재 제품 없음)</option>
+            </optgroup>
+          </select></span>
+        </label>
+
+        <div class="item-card" id="itemCard">
+          <div class="item-top"><b id="itemName">전동침대</b><span class="badge" id="itemMode">대여</span></div>
+          <div class="item-meta">
+            <div><span>사용 가능 햇수</span><b id="itemYears">10년</b></div>
+            <div><span>급여 한도</span><b id="itemLimit">1개</b></div>
+          </div>
+          <p class="item-note" id="itemNote"></p>
+        </div>
+
+        <div class="seg" id="modeSeg" role="group" aria-label="이용 방식">
+          <button class="seg-b on" type="button" data-mode="buy" aria-pressed="true">구입</button>
+          <button class="seg-b" type="button" data-mode="rent" aria-pressed="false">대여</button>
+        </div>
+        <p class="hint micro" id="modeHint"></p>
+      </section>
+
+      <section class="panel">
+        <h2 class="sec">금액</h2>
+        <div class="row">
+          <label class="field big"><span class="flabel" id="amountLabel">구입 급여비용 (총액)</span>
+            <span class="money"><input id="amount" type="text" inputmode="numeric" placeholder="350,000" autocomplete="off"><em>원</em></span>
+          </label>
+          <label class="field" id="monthsWrap"><span class="flabel">이용 개월 수</span>
+            <span class="money"><input id="months" type="number" inputmode="numeric" min="1" max="24" step="1" value="1" autocomplete="off"><em>개월</em></span>
+          </label>
+        </div>
+        <p class="hint" id="amountHint">복지용구사업소 견적서나 급여확인서의 <b>급여비용(공단부담금+본인부담금)</b>을 넣으세요. 배송비·설치비는 급여비용에 포함되어 별도로 받을 수 없습니다.</p>
+      </section>
+
+      <section class="panel">
+        <h2 class="sec">한도</h2>
+        <div class="row">
+          <label class="field"><span class="flabel">이미 이용한 급여비용 총액 <i>공단+본인</i></span>
+            <span class="money"><input id="used" type="text" inputmode="numeric" placeholder="0" autocomplete="off"><em>원</em></span>
+          </label>
+          <label class="field"><span class="flabel">시중 일반가 <i>선택</i></span>
+            <span class="money"><input id="retail" type="text" inputmode="numeric" placeholder="0" autocomplete="off"><em>원</em></span>
+          </label>
+        </div>
+        <p class="hint">한도는 1월 1일이 아니라 <b>최초 장기요양인정 유효기간 개시일부터 매 1년</b>이고, 구입·대여를 합산해 차감합니다. 남은 한도는 다음 기간으로 넘어가지 않습니다. <b>시중 일반가</b>는 구입이면 동일 제품 구입가, 대여면 같은 기간의 일반 대여료를 넣으세요.</p>
+      </section>
+    </div>
+
+    <!-- ───────── 결과 ───────── -->
+    <section class="result" id="calcResult" aria-label="계산 결과">
+      <div class="card-result">
+        <div class="res-glow" aria-hidden="true"></div>
+        <p class="card-label">예상 본인부담금</p>
+        <p class="big" id="outSelf" aria-live="polite">0원</p>
+        <div class="alert hidden" id="alert" role="status"></div>
+        <p class="card-sub">공단 지원금 <b id="outFund">0원</b></p>
+        <p class="assume">급여 이용 자격·품목별 잔여 수량·감경 판정을 확인하지 않은 <b>예상치</b>입니다. 실제 금액은 공단 급여확인서와 사업소 청구서가 기준입니다.</p>
+
+        <div class="verdict" id="verdict" aria-live="polite">자격과 금액을 넣으면 바로 계산됩니다.</div>
+
+        <div class="mini-grid">
+          <div><span>급여비용 총액</span><b id="outTotal">0원</b></div>
+          <div><span>남은 한도</span><b id="outRemain">1,600,000원</b></div>
+          <div><span>월 평균</span><b id="outMonthly">—</b></div>
+        </div>
+
+        <p class="result-disc">참고용 계산입니다. 실제 금액은 공단 급여확인서·사업소 청구서 기준입니다.</p>
+        <div class="actions no-print">
+          <button class="btn primary sm" id="btnCopy" type="button">결과 복사</button>
+          <button class="btn ghost sm" id="btnPrint2" type="button">인쇄 / PDF</button>
+        </div>
+      </div>
+
+      <div class="card-break">
+        <div class="card-break-head">
+          <h3>계산 과정</h3>
+          <span class="chip">원 단위 버림</span>
+        </div>
+        <table class="break">
+          <tbody>
+            <tr><th>급여비용 총액</th><td id="bTotal">0원</td></tr>
+            <tr><th>이번 적용기간 기사용</th><td id="bUsed">0원</td></tr>
+            <tr><th>남은 한도</th><td id="bRemain">1,600,000원</td></tr>
+            <tr class="sub"><th>한도 안에서 급여 적용</th><td id="bInLimit">0원</td></tr>
+            <tr><th>한도 초과 (전액 본인)</th><td id="bOver">0원</td></tr>
+            <tr><th>본인부담률</th><td id="bRate">15%</td></tr>
+            <tr><th>공단 지원금</th><td id="bFund">0원</td></tr>
+            <tr class="total"><th>본인부담금</th><td id="bSelf">0원</td></tr>
+            <tr><th>이용 후 남은 한도</th><td id="bRemainAfter">1,600,000원</td></tr>
+          </tbody>
+        </table>
+        <div id="notes" class="notes"></div>
+      </div>
+
+      <div class="card-break">
+        <div class="card-break-head">
+          <h3>같은 품목, 자격이 다르면</h3>
+          <span class="chip">본인부담률만 비교</span>
+        </div>
+        <table class="rates-tbl">
+          <thead><tr><th>자격</th><th>본인부담금</th></tr></thead>
+          <tbody id="rateCompare"></tbody>
+        </table>
+        <p class="hint micro">실제 감경 여부는 공단이 확인합니다. 감경 대상이면 별도 신청 없이 적용되는 경우가 많습니다.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel guide no-print" id="guide">
+    <div class="guide-head">
+      <h2>복지용구, 이렇게 계산됩니다</h2>
+      <p>2026년 기준 공식 고시와 공단 안내로 확인한 내용입니다. 숫자가 헷갈릴 때 이 여섯 가지만 기억하세요.</p>
+    </div>
+    <div class="cards-5">
+      <article class="mini-card"><span class="num">01</span><h3>160만원은 총액 기준</h3><p>공단부담금과 본인부담금을 <b>합친</b> 금액이 한도에서 차감됩니다. 내가 낸 돈만 세는 게 아니고, 구입과 대여도 합산합니다.</p></article>
+      <article class="mini-card"><span class="num">02</span><h3>1월에 리셋되지 않습니다</h3><p>최초 장기요양인정 유효기간 개시일부터 매 1년이 한 구간입니다. 남은 한도는 다음 구간으로 넘어가지 않습니다.</p></article>
+      <article class="mini-card"><span class="num">03</span><h3>초과분은 전액 본인</h3><p>160만원을 넘긴 금액은 일반 15%·감경 9%·6%·기초수급 0% 모두 똑같이 전액 본인부담입니다.</p></article>
+      <article class="mini-card"><span class="num">04</span><h3>등급과 부담률은 무관</h3><p>본인부담률은 소득·재산·의료급여 자격으로 정해집니다. 1등급과 5등급의 본인부담률은 같습니다.</p></article>
+      <article class="mini-card"><span class="num">05</span><h3>구입과 대여는 다릅니다</h3><p>구입은 소유, 대여는 월 대여료. 같은 품목을 동시에 둘 다 할 수 없고(경사로 예외), 사용 가능 햇수 안에서 품목당 1개가 원칙입니다. 제품 훼손·신체 상태 변화로 공단이 추가급여를 인정하면 예외가 있고, 대여 제품은 사용 가능 햇수의 1/2 범위에서 연장 대여가 가능합니다.</p></article>
+      <article class="mini-card"><span class="num">06</span><h3>부대비용은 못 받습니다</h3><p>배송비·설치·철거·수리·소독비는 고시 가격에 포함되어 별도 청구할 수 없습니다. 요구받으면 공단(1577-1000)에 문의하세요.</p></article>
+    </div>
+
+    <h3 class="sub-h" id="items">품목별 사용 가능 햇수·급여 한도</h3>
+    <p class="hint micro" style="margin-top:-4px;margin-bottom:10px">출처: 「복지용구 급여범위 및 급여기준 등에 관한 고시」(보건복지부고시 제2026-13호) 별표 2, 노인장기요양보험 누리집 품목별 제품안내 · 확인일 2026-12-15</p>
+    <div class="tbl-wrap">
+      <table class="items-tbl">
+        <thead><tr><th>급여방식</th><th>품목</th><th>사용 가능 햇수</th><th>급여 한도</th></tr></thead>
+        <tbody id="itemTable"></tbody>
+      </table>
+    </div>
+
+    <p class="hint micro" style="margin-top:12px">※ 노인요양시설 등 <b>시설급여 기관에 입소 중이면</b> 복지용구 급여를 이용할 수 없습니다. 의료기관 입원 기간에는 전동·수동침대, 이동욕조, 목욕리프트 이용이 제한됩니다.</p>
+    <details class="acc">
+      <summary>신청 절차 — 장기요양인정 → 급여확인서 → 복지용구사업소</summary>
+      <ol class="steps small">
+        <li>장기요양인정 신청: 국민건강보험공단 지사 또는 <a href="https://www.longtermcare.or.kr/" target="_blank" rel="noopener">노인장기요양보험 누리집</a>·<a href="https://www.gov.kr/" target="_blank" rel="noopener">정부24</a>에서 신청합니다(65세 이상 또는 노인성 질병).</li>
+        <li>등급판정 후 받는 <b>장기요양인정서</b>와 <b>복지용구 급여확인서</b>에 이용 가능한 품목이 적혀 있습니다. 확인서에 없는 품목은 급여로 살 수 없습니다.</li>
+        <li>복지용구사업소에서 제품을 고르고 계약합니다. 사업소는 <b>정당한 사유 없이</b> 급여 제공을 거부할 수 없습니다(노인장기요양보험법 제35조).</li>
+        <li>본인부담금을 사업소에 냅니다. 영수증과 급여확인서를 보관하세요. 급여로 낸 본인부담금은 연말정산 의료비 세액공제 대상에 포함될 수 있습니다(요건은 국세청 안내 확인).</li>
+      </ol>
+    </details>
+    <details class="acc">
+      <summary>흔한 오해 3가지</summary>
+      <p><b>① “1월 1일이면 한도가 리셋된다”</b> — 아닙니다. 최초 인정 유효기간 개시일부터 매 1년입니다. <b>② “한도만 남으면 같은 품목을 다시 살 수 있다”</b> — 사용 가능 햇수 안에서는 품목당 1개가 원칙입니다(성인용보행기 2개·경사로 실내용 6개·배회감지기 태그형 2개 예외). <b>③ “등급이 높으면 본인부담률이 높다”</b> — 본인부담률은 소득·재산·의료급여 자격으로만 정해집니다.</p>
+    </details>
+    <details class="acc">
+      <summary>계산 기준과 출처 (확인일 2026-12-15)</summary>
+      <ul class="src">
+        <li>연간 한도 160만원, 적용기간(최초 인정 유효기간 개시일부터 매 1년), 초과분 전액 본인부담: 「복지용구 급여범위 및 급여기준 등에 관한 고시」(보건복지부고시 제2026-13호, 시행 2026.1.20.) 제3조 — <a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000273384" target="_blank" rel="noopener">국가법령정보센터</a></li>
+        <li>본인부담률 일반 15%·감경 9%·6%·기초생활수급자 0%: 「노인장기요양보험법」 제40조, 같은 법 시행령 제15조의8, 「장기요양 본인부담금 감경에 관한 고시」 — <a href="https://www.nhis.or.kr/static/html/wbda/c/wbdac05.html" target="_blank" rel="noopener">국민건강보험공단 본인일부부담금 안내</a></li>
+        <li>품목별 구입·대여 구분과 사용 가능 햇수: 고시 별표 2, 노인장기요양보험 누리집 「품목별 제품안내」 — <a href="https://www.longtermcare.or.kr/npbs/r/k/501/selectWimItmPrdctGuid.web?menuId=npe0000002738" target="_blank" rel="noopener">longtermcare.or.kr</a></li>
+        <li>급여비용 총액·본인부담금의 10원 미만 절사: 「장기요양급여비용 청구 및 심사·지급업무 처리기준」 제14조(노인장기요양보험법 제64조, 국고금관리법 제47조제1항) — <a href="https://www.nhis.or.kr/lm/lmxsrv/law/lawFullContent.do?SEQ=101&SEQ_HISTORY=613769" target="_blank" rel="noopener">공단 법령정보</a></li>
+        <li>품목별 등재 제품과 급여비용: 「복지용구 품목별 제품목록 및 급여비용 등에 관한 고시」(보건복지부고시 제2026-180호) — <a href="https://www.nhis.or.kr/lm/lmxsrv/law/lawFullContent.do?SEQ=1603" target="_blank" rel="noopener">공단 법령정보</a></li>
+        <li>문의: 국민건강보험공단 1577-1000 · 노인장기요양보험 <a href="https://www.longtermcare.or.kr/" target="_blank" rel="noopener">longtermcare.or.kr</a></li>
+      </ul>
+    </details>
+    <details class="acc">
+      <summary>이 계산기가 하지 않는 일</summary>
+      <p>개별 수급자의 급여 인정 여부·감경 판정·잔여 한도를 조회하지 않습니다. 실제 금액은 공단의 급여확인서와 사업소 청구서가 기준입니다. 제도가 바뀌면 고시 개정으로 금액·품목이 달라질 수 있으니, 큰 지출 전에는 공단에 한 번 더 확인하세요.</p>
+    </details>
+  </section>
+
+  <footer class="foot no-print">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="mark sm">
+          <svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true">
+            <rect width="40" height="40" rx="12" fill="#0d3330"/>
+            <path d="M11 20.5l9-7.5 9 7.5V30a1 1 0 0 1-1 1H12a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M20 28.6c-3.6-2.3-4.5-4.2-4.5-5.5a2.3 2.3 0 0 1 4.5-.9 2.3 2.3 0 0 1 4.5.9c0 1.3-.9 3.2-4.5 5.5z" fill="#f0c46a"/>
+          </svg>
+        </span>
+        <p><b>복지용구 계산</b><br><span>Pickteller의 무료 계산 도구</span></p>
+      </div>
+      <div class="foot-links">
+        <div>
+          <h4>무료 도구</h4>
+          <a href="https://tax.pickteller.com/">환급시계</a>
+          <a href="https://forms.pickteller.com/">1분 서식 자판기</a>
+          <a href="https://homeshop.pickteller.com/">홈쇼핑 실구매가</a>
+          <a href="https://quote.pickteller.com/">견적·인보이스</a>
+          <a href="https://seller.pickteller.com/">셀러 수수료</a>
+          <a href="https://payout.pickteller.com/">정산 계산기</a>
+        </div>
+        <div>
+          <h4>상품</h4>
+          <a href="https://payhip.com/Pickteller">Payhip</a>
+          <a href="https://hjjcreative7.gumroad.com">Gumroad</a>
+          <a href="https://ko-fi.com/pickteller/shop">Ko-fi</a>
+        </div>
+      </div>
+    </div>
+    <p class="micro">이 페이지는 노인장기요양보험 제도를 안내하는 계산 보조 도구이며, 국민건강보험공단·정부기관의 공식 서비스가 아닙니다. 실제 금액은 공단의 급여확인서와 복지용구사업소 청구서를 기준으로 확인하세요.</p>
+  </footer>
+</main>
+
+<div class="sticky-num no-print" id="stickyNum">
+  <div><span>본인부담금</span><b id="stickySelf">0원</b></div>
+  <a class="sticky-go" href="#calcResult" aria-label="계산 결과로 이동">결과 보기</a>
+</div>
+
+<div class="print-only print-note">비공식 참고용 계산 · 근거: 복지용구 급여범위 및 급여기준 등에 관한 고시(보건복지부고시 제2026-13호), 청구·심사 처리기준 제14조 · 확인일 2026-12-15 · 실제 금액은 공단 급여확인서와 사업소 청구서 기준</div>
+
+<div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* 복지용구 본인부담금 계산기 — 순수 계산 + DOM. 외부 요청 없음.
+   기준:
+   - 복지용구 급여범위 및 급여기준 등에 관한 고시(보건복지부고시 제2026-13호, 시행 2026.1.20.) 제3조·별표 2
+   - 노인장기요양보험법 제40조, 시행령 제15조의8 (본인부담률 15/9/6/0%)
+   - 장기요양급여비용 청구 및 심사·지급업무 처리기준 제14조 (10원 미만 절사)
+   - 노인장기요양보험 누리집 품목별 제품안내 / 고시 제2026-180호 (등재 제품)
+   확인일 2026-12-15. */
+(function () {
+  'use strict';
+
+  var LIMIT = 1600000; // 연 한도액(공단부담금+본인부담금)
+
+  /* 방식: rent 대여 / buy 구입 / both 구입·대여 */
+  var ITEMS = {
+    'bed-e':      { name: '전동침대', mode: 'rent', years: '10년', limit: '1개', note: '수동침대와 동일 품목으로 봅니다(둘 중 하나만). 의료기관 입원 기간에는 이용할 수 없고, 대여 중 입원하면 입원 기간 중 최대 15일까지 대여료가 산정됩니다.' },
+    'bed-m':      { name: '수동침대', mode: 'rent', years: '10년', limit: '1개', note: '전동침대와 동일 품목으로 봅니다(둘 중 하나만). 의료기관 입원 기간에는 이용할 수 없고, 대여 중 입원하면 입원 기간 중 최대 15일까지 대여료가 산정됩니다.' },
+    'wheel':      { name: '수동휠체어', mode: 'rent', years: '5년', limit: '1개', note: '' },
+    'bath-tub':   { name: '이동욕조', mode: 'rent', years: '5년', limit: '1개', note: '의료기관 입원 기간에는 이용할 수 없고, 대여 중 입원하면 입원 기간 중 최대 15일까지 대여료가 산정됩니다.' },
+    'bath-lift':  { name: '목욕리프트', mode: 'rent', years: '3년', limit: '1개', note: '확인일(2026-12-15) 기준 등재 제품이 없어 실제 급여 이용이 어렵습니다(고시 제2026-180호). 의료기관 입원 기간에는 이용할 수 없습니다.', noReg: true },
+    'wander-r':   { name: '배회감지기(GPS·매트형)', mode: 'rent', years: '5년', limit: '1개', note: '태그형은 구입 품목으로 따로 있습니다.' },
+    'ramp-out':   { name: '경사로(실외용)', mode: 'rent', years: '8년', limit: '1개', note: '실외용은 대여만, 실내용은 구입만 가능하며 둘은 동시에 이용할 수 있습니다.' },
+    'toilet-move':{ name: '이동변기', mode: 'buy', years: '5년', limit: '1개', note: '' },
+    'bath-chair': { name: '목욕의자', mode: 'buy', years: '5년', limit: '1개', note: '' },
+    'walker':     { name: '성인용보행기(보행차)', mode: 'buy', years: '5년', limit: '2개', note: '사용 가능 햇수 안에서 2개까지 구입할 수 있습니다.' },
+    'cane':       { name: '지팡이', mode: 'buy', years: '2년', limit: '1개', note: '' },
+    'cushion':    { name: '욕창예방방석', mode: 'buy', years: '3년', limit: '1개', note: '' },
+    'mouthwash':  { name: '구강세척기(마우스피스형)', mode: 'buy', years: '5년', limit: '1개', note: '' },
+    'diaper':     { name: '기저귀센서', mode: 'buy', years: '3년', limit: '1개', note: '' },
+    'wander-t':   { name: '배회감지기(태그형)', mode: 'buy', years: '2년', limit: '2개', note: '사용 가능 햇수 안에서 2개까지 구입할 수 있습니다.' },
+    'hip':        { name: '고관절보호대', mode: 'buy', years: '2년', limit: '1개', note: '확인일(2026-12-15) 기준 등재 제품이 없어 실제 급여 이용이 어렵습니다(고시 제2026-180호).', noReg: true },
+    'fall':       { name: '낙상알림시스템', mode: 'buy', years: '5년', limit: '1개', note: '확인일(2026-12-15) 기준 등재 제품이 없어 실제 급여 이용이 어렵습니다(고시 제2026-180호).', noReg: true },
+    'grab':       { name: '안전손잡이', mode: 'buy', years: '없음(연 한도)', limit: '연 10개', note: '사용 가능 햇수가 없어 적용기간마다 정해진 개수까지 구입할 수 있습니다.' },
+    'sock':       { name: '미끄럼방지 양말', mode: 'buy', years: '없음(연 한도)', limit: '연 6켤레', note: '' },
+    'mat':        { name: '미끄럼방지 매트·액', mode: 'buy', years: '없음(연 한도)', limit: '연 5개', note: '' },
+    'potty':      { name: '간이변기', mode: 'buy', years: '없음(연 한도)', limit: '연 2개', note: '' },
+    'position':   { name: '자세변환용구', mode: 'buy', years: '없음(연 한도)', limit: '연 5개', note: '' },
+    'incont':     { name: '요실금팬티', mode: 'buy', years: '없음(연 한도)', limit: '연 4개', note: '' },
+    'ramp-in':    { name: '경사로(실내용)', mode: 'buy', years: '2년', limit: '6개', note: '실내용은 구입만, 실외용은 대여만 가능하며 둘은 동시에 이용할 수 있습니다. 사용 가능 햇수 안에서 6개까지 구입할 수 있습니다.' },
+    'mattress':   { name: '욕창예방매트리스', mode: 'both', years: '3년', limit: '1개', note: '구입과 대여를 동시에 할 수 없습니다.' },
+    'lift':       { name: '이승보조기기', mode: 'both', years: '5년', limit: '1개', note: '확인일(2026-12-15) 기준 등재 제품이 없어 실제 급여 이용이 어렵습니다(고시 제2026-180호).', noReg: true },
+    'talk':       { name: '대화형 정서지원기기', mode: 'both', years: '5년', limit: '1개', note: '확인일(2026-12-15) 기준 등재 제품이 없어 실제 급여 이용이 어렵습니다(고시 제2026-180호).', noReg: true }
+  };
+
+  var RATES = [
+    { rate: 15, label: '일반', sub: '대상자' },
+    { rate: 9, label: '감경 40%', sub: '보험료 25~50%' },
+    { rate: 6, label: '감경 60%', sub: '보험료 25% 이하 등' },
+    { rate: 0, label: '기초수급', sub: '의료급여 1호' }
+  ];
+
+  var HINTS = {
+    15: '<b>일반 대상자</b>는 급여비용의 15%를 냅니다. 감경은 소득·재산·의료급여 자격으로 정해지고, <b>등급(1~5등급·인지지원등급)과는 관계없습니다.</b>',
+    9: '<b>40% 감경</b> 대상자는 9%를 냅니다. 소득·재산 기준은 보건복지부 고시로 정해지고, 감경 여부는 공단이 판정합니다. 정확한 대상 여부는 공단(1577-1000)에서 확인하세요.',
+    6: '<b>60% 감경</b> 대상자는 6%를 냅니다. 의료급여법 제3조제1항제2호~제9호 수급권자, 건강보험 본인부담 경감자, 소득·재산 기준 충족자 등이 해당하며 감경 여부는 공단이 판정합니다.',
+    0: '<b>기초생활수급자(의료급여법 제3조제1항제1호)</b>는 0%입니다. 한도 초과분과 비급여는 본인부담입니다.'
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var won = function (n) {
+    n = Math.max(0, Math.round(n || 0));
+    return n.toLocaleString('ko-KR') + '원';
+  };
+  var digits = function (v) { return String(v == null ? '' : v).replace(/[^\d]/g, ''); };
+  var num = function (v) { return Number(digits(v)) || 0; };
+  var floor10 = function (n) { return Math.floor(n / 10) * 10; };
+
+  function split(inLimit, rate, over) {
+    // 본인부담금은 10원 미만 절사, 공단부담금은 차액(청구액)으로 계산
+    var selfIn = floor10(inLimit * rate / 100);
+    return { fund: inLimit - selfIn, self: selfIn + over, selfIn: selfIn };
+  }
+
+  function calc(s) {
+    var item = ITEMS[s.itemId] || ITEMS['bed-e'];
+    var mode = item.mode === 'both' ? (s.mode === 'rent' ? 'rent' : 'buy') : item.mode;
+    var months = Math.min(12, Math.max(1, s.months || 1));
+    var amount = Math.max(0, s.amount || 0);
+    var total = floor10(mode === 'rent' ? amount * months : amount);
+
+    var used = Math.min(LIMIT, Math.max(0, s.used || 0));
+    var remaining = Math.max(0, LIMIT - used);
+    var inLimit = Math.min(total, remaining);
+    var over = total - inLimit;
+
+    var rate = Math.max(0, Math.min(15, s.rate || 0));
+    var parts = split(inLimit, rate, over);
+    var remainingAfter = remaining - inLimit;
+
+    var monthlySelf = mode === 'rent' ? parts.self / months : null;
+
+    var compare = RATES.map(function (r) {
+      var p = split(inLimit, r.rate, over);
+      return { rate: r.rate, label: r.label, sub: r.sub, fund: p.fund, self: p.self, cur: r.rate === rate };
+    });
+
+    var retail = Math.max(0, s.retail || 0);
+    var saving = retail > 0 ? retail - parts.self : null;
+
+    var notes = [];
+    if (total === 0) notes.push({ t: 'info', m: '급여비용(구입가 또는 월 대여료)을 넣으면 계산됩니다.' });
+    if (total > 0 && remaining === 0) notes.push({ t: 'warn', m: '이번 적용기간 한도(160만원)를 이미 다 썼습니다. 이번 이용은 전액 본인부담입니다.' });
+    if (over > 0 && remaining > 0) notes.push({ t: 'warn', m: '한도를 ' + won(over) + ' 넘었습니다. 초과분은 전액 본인부담입니다.' });
+    if (inLimit > 0) notes.push({ t: 'info', m: '본인부담금은 10원 미만을 절사합니다(청구·심사 처리기준 제14조).' });
+    if (mode === 'rent') {
+      notes.push({ t: 'info', m: '대여는 월 단위로 한도에서 차감합니다. 월 중 시작·종료는 일할 계산하되, 연속 15일 미만이면 15일로 볼 수 있습니다.' });
+      notes.push({ t: 'info', m: '월별로 청구되면 달마다 10원 미만을 절사하므로 총액이 몇십 원 달라질 수 있습니다. 대여 기간이 적용기간(최초 인정 유효기간 개시일부터 1년)을 넘으면 기간별로 나눠 계산해야 합니다.' });
+    }
+    if (rate === 0) notes.push({ t: 'ok', m: '기초생활수급자(의료급여법 제3조제1항제1호)는 급여 본인부담금이 없습니다. 다만 한도 초과분과 비급여는 본인부담입니다.' });
+    if (item.noReg) notes.push({ t: 'warn', m: '이 품목은 현재 등재 제품이 0개입니다(고시 제2026-180호, 2026-12-15 확인). 급여로 실제 구입·대여가 어려우니 금액은 가정으로만 보세요.' });
+    if (item.mode === 'both') notes.push({ t: 'info', m: '구입과 대여 중 하나만 고를 수 있고, 동시에 이용할 수 없습니다.' });
+    if (item.mode !== 'both' && item.years.indexOf('없음') < 0) notes.push({ t: 'info', m: '사용 가능 햇수 안에서는 품목당 1개(예외 수량 제외)가 원칙입니다. 제품 훼손·신체 상태 변화로 공단이 추가급여를 인정하면 예외가 있습니다.' });
+    if (retail > 0) {
+      if (saving > 0) notes.push({ t: 'ok', m: '입력한 시중 일반가(' + (mode === 'rent' ? '같은 기간 일반 대여료' : '동일 제품 구입가') + ' ' + won(retail) + ')와 본인부담금 차이는 약 ' + won(saving) + '입니다.' });
+      else if (saving === 0) notes.push({ t: 'info', m: '시중 일반가와 본인부담금이 같습니다(비용 동일).' });
+      else notes.push({ t: 'info', m: '이 경우 시중 일반가(' + won(retail) + ')가 본인부담금(' + won(parts.self) + ')보다 낮습니다.' });
+    }
+
+    return {
+      item: item, mode: mode, months: months, amount: amount, total: total,
+      used: used, remaining: remaining, inLimit: inLimit, over: over, rate: rate,
+      fund: parts.fund, self: parts.self, remainingAfter: remainingAfter,
+      monthlySelf: monthlySelf, compare: compare, retail: retail, saving: saving, notes: notes,
+      limit: LIMIT
+    };
+  }
+
+  /* ───────── state ───────── */
+  var state = { rate: 15, itemId: 'bed-e', mode: 'rent' };
+
+  function readState() {
+    return {
+      rate: state.rate,
+      itemId: $('item').value,
+      mode: state.mode,
+      amount: num($('amount').value),
+      months: num($('months').value) || 1,
+      used: num($('used').value),
+      retail: num($('retail').value)
+    };
+  }
+
+  function updateItemUI() {
+    var item = ITEMS[$('item').value] || ITEMS['bed-e'];
+    $('itemName').textContent = item.name;
+    $('itemYears').textContent = item.years;
+    $('itemLimit').textContent = item.limit;
+    $('itemNote').textContent = item.note || '';
+
+    var modeBadge = $('itemMode');
+    if (item.mode === 'rent') { modeBadge.textContent = '대여'; }
+    else if (item.mode === 'buy') { modeBadge.textContent = '구입'; }
+    else { modeBadge.textContent = '구입 또는 대여'; }
+    modeBadge.className = item.noReg ? 'badge warn' : 'badge';
+
+    var seg = $('modeSeg');
+    if (item.mode === 'both') {
+      seg.classList.remove('hidden');
+      state.mode = state.mode === 'rent' ? 'rent' : 'buy';
+    } else {
+      seg.classList.add('hidden');
+      state.mode = item.mode;
+    }
+    document.querySelectorAll('#modeSeg .seg-b').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-mode') === state.mode);
+    });
+
+    var isRent = state.mode === 'rent';
+    $('amountLabel').textContent = isRent ? '월 대여료 (급여비용)' : '구입 급여비용 (총액)';
+    $('amount').placeholder = isRent ? '150,000' : '350,000';
+    $('monthsWrap').classList.toggle('hidden', !isRent);
+    $('amountHint').innerHTML = isRent
+      ? '월 대여료를 넣으세요. 배송비·설치·수리·소독비는 <b>대여료에 포함</b>되어 별도로 받을 수 없습니다.'
+      : '복지용구사업소 견적서의 <b>급여비용(공단부담금+본인부담금)</b>을 넣으세요. 배송비·설치비는 포함되어 별도 청구할 수 없습니다.';
+    $('modeHint').textContent = isRent
+      ? '대여는 월 단위로 한도에서 차감되고, 제품은 사업소 소유입니다.'
+      : '구입은 소유권이 생기고, 사용 가능 햇수 동안 같은 품목 재구입이 제한됩니다.';
+  }
+
+  function renderItemTable() {
+    var groups = [
+      { key: 'rent', label: '대여' },
+      { key: 'buy', label: '구입' },
+      { key: 'both', label: '구입 또는 대여' }
+    ];
+    var tb = $('itemTable');
+    tb.innerHTML = '';
+    groups.forEach(function (g) {
+      Object.keys(ITEMS).forEach(function (id) {
+        var it = ITEMS[id];
+        if (it.mode !== g.key) return;
+        var tr = document.createElement('tr');
+        var td1 = document.createElement('td'); td1.textContent = g.label;
+        var td2 = document.createElement('td'); td2.textContent = it.name;
+        if (it.noReg) {
+          var s = document.createElement('span'); s.className = 'no-reg'; s.textContent = '등재 0';
+          td2.appendChild(s);
+        }
+        var td3 = document.createElement('td'); td3.textContent = it.years;
+        var td4 = document.createElement('td'); td4.textContent = it.limit;
+        tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4);
+        tb.appendChild(tr);
+      });
+    });
+  }
+
+  function renderRateCompare(r) {
+    var tb = $('rateCompare');
+    tb.innerHTML = '';
+    r.compare.forEach(function (c) {
+      var tr = document.createElement('tr');
+      if (c.cur) tr.className = 'cur';
+      var td1 = document.createElement('td');
+      td1.textContent = c.label + ' · ' + c.rate + '%';
+      var sm = document.createElement('small'); sm.textContent = c.sub;
+      td1.appendChild(sm);
+      var td2 = document.createElement('td'); td2.textContent = won(c.self);
+      tr.appendChild(td1); tr.appendChild(td2);
+      tb.appendChild(tr);
+    });
+  }
+
+  var lastSelf = null;
+  function render() {
+    var s = readState();
+    var r = calc(s);
+
+    var selfEl = $('outSelf');
+    selfEl.textContent = won(r.self);
+    if (lastSelf !== null && lastSelf !== r.self) {
+      selfEl.classList.add('bump');
+      setTimeout(function () { selfEl.classList.remove('bump'); }, 420);
+    }
+    lastSelf = r.self;
+
+    $('outFund').textContent = won(r.fund);
+    $('outTotal').textContent = won(r.total);
+    $('outRemain').textContent = won(r.remaining);
+    $('outMonthly').textContent = r.mode === 'rent' && r.total > 0
+      ? '약 ' + won(Math.ceil(r.monthlySelf))
+      : (r.mode === 'rent' ? '—' : '구입');
+    $('stickySelf').textContent = won(r.self);
+
+    $('bTotal').textContent = won(r.total);
+    $('bUsed').textContent = won(r.used);
+    $('bRemain').textContent = won(r.remaining);
+    $('bInLimit').textContent = won(r.inLimit);
+    $('bOver').textContent = won(r.over);
+    $('bRate').textContent = r.rate + '% · ' + (r.mode === 'rent' ? '대여' : '구입');
+    $('bFund').textContent = won(r.fund);
+    $('bSelf').textContent = won(r.self);
+    $('bRemainAfter').textContent = won(r.remainingAfter);
+
+    var alert = $('alert');
+    if (r.item.noReg) {
+      alert.classList.remove('hidden');
+      alert.textContent = '현재 등재 제품이 없는 품목입니다 — 실제 급여 이용이 어렵고, 아래 금액은 가정 계산입니다.';
+    } else {
+      alert.classList.add('hidden');
+      alert.textContent = '';
+    }
+
+    var v = $('verdict');
+    v.className = 'verdict';
+    if (r.total === 0) {
+      v.textContent = '급여비용을 넣으면 공단 지원금과 본인부담금이 계산됩니다.';
+    } else if (r.item.noReg) {
+      v.className = 'verdict bad';
+      v.textContent = '등재 제품이 없어 실제 급여 이용이 불가능한 품목입니다. 금액은 참고용 가정치입니다.';
+    } else if (r.over > 0) {
+      v.className = 'verdict bad';
+      v.textContent = '한도 초과 ' + won(r.over) + '은 전액 본인부담입니다. 남은 한도 ' + won(r.remaining) + '을 넘었습니다.';
+    } else if (r.self === 0) {
+      v.className = 'verdict good';
+      v.textContent = '본인부담금 0원 — 한도 안에서 전액 공단 지원입니다.';
+    } else {
+      v.className = 'verdict good';
+      v.textContent = r.item.name + ' ' + (r.mode === 'rent' ? '대여 ' + r.months + '개월' : '구입') + ' · 급여비용 ' + won(r.total) + ' 중 약 ' + won(r.self) + '을 냅니다.';
+    }
+
+    var box = $('notes');
+    box.innerHTML = '';
+    r.notes.forEach(function (n) {
+      var d = document.createElement('div');
+      d.className = 'note ' + (n.t === 'info' ? 'info' : n.t === 'ok' ? 'ok' : '');
+      d.textContent = n.m;
+      box.appendChild(d);
+    });
+
+    renderRateCompare(r);
+    return r;
+  }
+
+  /* ───────── 입력 바인딩 ───────── */
+  function bindMoney(id) {
+    var el = $(id);
+    el.addEventListener('input', function () {
+      var end = el.selectionStart === el.value.length;
+      var d = digits(el.value);
+      el.value = d ? Number(d).toLocaleString('ko-KR') : '';
+      if (end) el.setSelectionRange(el.value.length, el.value.length);
+      render();
+    });
+  }
+  ['amount', 'used', 'retail'].forEach(bindMoney);
+
+  function readMonths() {
+    var raw = $('months').value;
+    var v = Math.round(parseFloat(raw) || 1);
+    if (v < 1) v = 1;
+    if (v > 12) v = 12;
+    return v;
+  }
+  $('months').addEventListener('input', render);
+  $('months').addEventListener('change', function () {
+    var v = readMonths();
+    $('months').value = String(v);
+    render();
+  });
+
+  document.querySelectorAll('.rate').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.rate').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      state.rate = Number(b.getAttribute('data-rate'));
+      $('rateHint').innerHTML = HINTS[state.rate];
+      render();
+    });
+  });
+
+  $('item').addEventListener('change', function () {
+    // 품목이 바뀌면 금액의 의미가 달라지므로 비운다(기사용 금액은 유지).
+    $('amount').value = '';
+    $('months').value = '1';
+    updateItemUI();
+    render();
+  });
+
+  document.querySelectorAll('#modeSeg .seg-b').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.mode = b.getAttribute('data-mode');
+      document.querySelectorAll('#modeSeg .seg-b').forEach(function (x) { x.classList.toggle('on', x === b); });
+      $('amount').value = '';
+      $('months').value = '1';
+      updateItemUI();
+      render();
+    });
+  });
+
+  /* ───────── 예시·초기화·복사·인쇄 ───────── */
+  function setMoney(id, v) { $(id).value = v ? Number(v).toLocaleString('ko-KR') : ''; }
+
+  $('btnExample').addEventListener('click', function () {
+    state.rate = 15;
+    document.querySelectorAll('.rate').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-rate') === '15'); });
+    $('rateHint').innerHTML = HINTS[15];
+    $('item').value = 'bed-e';
+    state.mode = 'rent';
+    updateItemUI();
+    setMoney('amount', 180000);
+    $('months').value = '12';
+    setMoney('used', 300000);
+    setMoney('retail', 0);
+    render();
+    toast('예시를 채웠습니다 — 전동침대 월 18만원 × 12개월, 이미 30만원 사용');
+  });
+
+  $('btnReset').addEventListener('click', function () {
+    state.rate = 15;
+    document.querySelectorAll('.rate').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-rate') === '15'); });
+    $('rateHint').innerHTML = HINTS[15];
+    $('item').value = 'bed-e';
+    state.mode = 'rent';
+    ['amount', 'used', 'retail'].forEach(function (id) { $(id).value = ''; });
+    $('months').value = '1';
+    updateItemUI();
+    render();
+  });
+
+  function summary() {
+    var s = readState(), r = calc(s);
+    var lines = [
+      (r.item.noReg ? '[가정 계산 · 등재 제품 없음] ' : '') + '복지용구 예상 본인부담금 계산',
+      '품목: ' + r.item.name + ' (' + (r.mode === 'rent' ? '대여 ' + r.months + '개월' : '구입') + ')',
+      '본인부담률: ' + r.rate + '%',
+      '급여비용 총액: ' + won(r.total) + ' (10원 미만 절사)',
+      '이번 적용기간 기사용: ' + won(r.used) + ' / 남은 한도: ' + won(r.remaining),
+      '한도 안 급여 적용: ' + won(r.inLimit) + (r.over > 0 ? ' · 한도 초과(전액 본인): ' + won(r.over) : ''),
+      '공단 지원금: ' + won(r.fund),
+      '→ 예상 본인부담금: ' + won(r.self),
+      '이용 후 남은 한도: ' + won(r.remainingAfter),
+      r.retail > 0 ? '시중 일반가 ' + won(r.retail) + ' 대비 ' + (r.saving > 0 ? won(r.saving) + ' 절약' : r.saving === 0 ? '비용 동일' : '더 비쌈') : '',
+      '',
+      '이 값은 급여 이용 자격·품목별 잔여 수량·감경 판정을 확인하지 않은 예상치입니다. 실제 금액은 공단 급여확인서와 사업소 청구서가 기준입니다.',
+      '기준: 복지용구 급여범위 및 급여기준 등에 관한 고시(보건복지부고시 제2026-13호), 청구·심사 처리기준 제14조, 확인일 2026-12-15'
+    ];
+    return lines.filter(Boolean).join('\n');
+  }
+
+  $('btnCopy').addEventListener('click', function () { copyText(summary()); });
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast('복사했습니다'); }, fallback);
+    } else fallback();
+    function fallback() {
+      var t = document.createElement('textarea');
+      t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); toast('복사했습니다'); } catch (e) { toast('복사가 막혔습니다. 직접 선택해 주세요.'); }
+      document.body.removeChild(t);
+    }
+  }
+
+  var printTitle = document.title;
+  function doPrint() {
+    document.title = '복지용구 본인부담금 계산 결과';
+    window.print();
+    setTimeout(function () { document.title = printTitle; }, 800);
+  }
+  $('btnPrint').addEventListener('click', doPrint);
+  $('btnPrint2').addEventListener('click', doPrint);
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('on'); }, 2600);
+  }
+
+  /* 테스트용 */
+  window.__calcCare = calc;
+  window.__readState = readState;
+  window.__state = state;
+
+  renderItemTable();
+  updateItemUI();
+  render();
+})();
+
+</script>
+</body>
+</html>
